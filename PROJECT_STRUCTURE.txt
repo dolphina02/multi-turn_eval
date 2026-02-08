@@ -1,0 +1,165 @@
+Agent Reliability Benchmark - Complete Project Structure
+========================================================
+
+agent-reliability-benchmark/
+│
+├── Core Framework
+│   ├── config.py                      # Centralized configuration
+│   ├── main.py                        # CLI entry point
+│   └── verify_setup.py                # Setup verification
+│
+├── scenarios/                         # Multi-turn test scenarios
+│   ├── __init__.py                    # Scenario registry
+│   ├── base.py                        # Data models (Scenario, Turn, ExpectedCall)
+│   ├── insurance.py                   # Insurance claim workflow (7 turns)
+│   └── itsm.py                        # ITSM infrastructure workflow (7 turns)
+│
+├── tools/                             # Tool catalog and policies
+│   ├── __init__.py
+│   ├── catalog.py                     # 12 enterprise tools
+│   └── policy.py                      # 5 policy documents
+│
+├── retriever/                         # RAG retrieval engine
+│   ├── __init__.py
+│   ├── simple_retriever.py            # Keyword-based retrieval
+│   └── example_store.py               # Few-shot example management (9 examples)
+│
+├── router/                            # LLM routing implementations
+│   ├── __init__.py
+│   ├── base.py                        # Router interface
+│   ├── prompt_router.py               # Mode A: Prompt-only
+│   ├── policy_router.py               # Mode B: Prompt + policy
+│   ├── rag_router.py                  # Mode C: RAG-grounded
+│   └── rag_fewshot_router.py          # Mode D: RAG + few-shot
+│
+├── eval/                              # Evaluation engine
+│   ├── __init__.py
+│   └── evaluator.py                   # Accuracy metrics and analysis
+│
+├── experiments/                       # Experiment orchestration
+│   ├── __init__.py
+│   └── runner.py                      # Multi-mode benchmark runner
+│
+├── utils/                             # Utilities
+│   ├── __init__.py
+│   └── visualize.py                   # Additional visualization tools
+│
+├── examples/                          # Usage examples
+│   ├── __init__.py
+│   ├── run_single_scenario.py         # Run single scenario example
+│   ├── add_custom_scenario.py         # Add custom scenario example
+│   └── add_custom_tools.py            # Add custom tools example
+│
+├── tests/                             # Test suite
+│   ├── __init__.py
+│   ├── test_evaluator.py              # Evaluator tests
+│   ├── test_retriever.py              # Retriever tests
+│   └── test_scenarios.py              # Scenario tests
+│
+├── docs/                              # Documentation
+│   ├── ARCHITECTURE.md                # System architecture
+│   ├── METRICS.md                     # Evaluation metrics
+│   └── USAGE.md                       # Detailed usage guide
+│
+├── Documentation (Root)
+│   ├── README.md                      # Project overview
+│   ├── QUICKSTART.md                  # 5-minute setup guide
+│   ├── PROJECT_OVERVIEW.md            # Comprehensive documentation
+│   ├── IMPLEMENTATION_NOTES.md        # Design decisions
+│   ├── DELIVERY_SUMMARY.md            # Delivery summary
+│   └── PROJECT_STRUCTURE.txt          # This file
+│
+├── Configuration
+│   ├── requirements.txt               # Python dependencies
+│   ├── .env.example                   # Environment template
+│   ├── .gitignore                     # Git ignore rules
+│   └── LICENSE                        # MIT License
+│
+└── results/                           # Output directory (created on first run)
+    ├── results.json                   # Detailed results
+    ├── summary.csv                    # Summary metrics
+    ├── turn_accuracy.png              # Accuracy curves
+    ├── overall_accuracy.png           # Mode comparison
+    ├── max_turns.png                  # Sustained accuracy
+    ├── confidence_distribution.png    # Confidence analysis
+    ├── tool_accuracy_heatmap.png      # Tool-specific accuracy
+    └── analysis_report.txt            # Text report
+
+File Statistics
+===============
+Python Files: 33
+Documentation Files: 9
+Total Lines of Code: ~2,500
+Test Files: 3
+Example Scripts: 3
+
+Key Components
+==============
+Scenarios: 2 (14 total turns)
+Tools: 12 (6 insurance + 6 ITSM)
+Policies: 5 documents
+Few-shot Examples: 9
+Router Modes: 4
+Metrics: 5 core metrics
+Visualizations: 5 plot types
+
+Entry Points
+============
+1. main.py              - Run full benchmark
+2. verify_setup.py      - Verify installation
+3. examples/*.py        - Usage examples
+4. utils/visualize.py   - Additional visualizations
+
+Quick Commands
+==============
+Setup:
+  pip install -r requirements.txt
+  export OPENROUTER_API_KEY="your-key"
+  python verify_setup.py
+
+Run:
+  python main.py                                    # Full benchmark
+  python main.py --scenarios insurance              # Single scenario
+  python main.py --modes rag rag_fewshot           # Specific modes
+  python examples/run_single_scenario.py            # Quick test
+
+Test:
+  pytest tests/                                     # Run all tests
+  pytest --cov=. tests/                            # With coverage
+
+Visualize:
+  python -m utils.visualize results/               # Additional plots
+
+Documentation Flow
+==================
+1. README.md              → Project overview
+2. QUICKSTART.md          → 5-minute setup
+3. docs/USAGE.md          → Detailed usage
+4. docs/ARCHITECTURE.md   → System design
+5. docs/METRICS.md        → Evaluation metrics
+6. IMPLEMENTATION_NOTES.md → Design decisions
+7. PROJECT_OVERVIEW.md    → Complete reference
+
+Extension Points
+================
+Add Scenario:     scenarios/my_scenario.py
+Add Tool:         tools/catalog.py
+Add Router Mode:  router/my_router.py
+Upgrade Retrieval: retriever/embedding_retriever.py
+Add Tests:        tests/test_my_feature.py
+
+Dependencies
+============
+openai>=1.0.0          # OpenRouter API
+pandas>=2.0.0          # Data analysis
+matplotlib>=3.7.0      # Visualization
+seaborn>=0.12.0        # Statistical plots
+pydantic>=2.0.0        # Data validation
+tqdm>=4.65.0           # Progress bars
+numpy>=1.24.0          # Numerical ops
+scikit-learn>=1.3.0    # ML features
+python-dotenv>=1.0.0   # Environment
+
+License
+=======
+MIT License - Free for commercial and research use
